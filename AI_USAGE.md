@@ -39,6 +39,13 @@
 - Claude wrote the raster plot code, saved the figure to `figures/q1_raster.png`, and drafted the observations under it.
 - Claude ran the notebook's code cells in order, confirmed that the plotted tick positions match all three spike-time arrays (50, 60 and 35 spikes), and inspected the saved image.
 
+## Q1B ISI histograms
+
+- Tool used: Claude Code (Claude Sonnet).
+- I asked whether the instructions required adding a longer simulation. Claude had suggested it, then confirmed the assignment does not ask for it. I chose to use only the five-second recordings.
+- Claude wrote the histogram code with shared logarithmic bins and saved `figures/q1_isi_histograms.png`.
+- Claude ran the notebook's code cells in order, confirmed that every interval falls inside the bins (49, 59 and 34 intervals), and inspected the saved image.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
