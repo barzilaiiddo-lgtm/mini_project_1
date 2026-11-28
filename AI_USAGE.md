@@ -46,6 +46,13 @@
 - Claude wrote the histogram code with shared logarithmic bins and saved `figures/q1_isi_histograms.png`.
 - Claude ran the notebook's code cells in order, confirmed that every interval falls inside the bins (49, 59 and 34 intervals), and inspected the saved image.
 
+## Q1B summary statistics
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude wrote the code and explanation for firing rate, mean, median and standard deviation of the intervals, and the coefficient of variation.
+- Claude ran the notebook's code cells in order and checked the table against a separate calculation from the spike times using Python's `statistics` module.
+- I drafted answers about firing rate, mean versus median ISI, and CV. Claude gave feedback. I pointed out that the contrast between the short within-burst gaps and the long between-burst gaps matters, not only the long gaps. At my request, Claude combined these into the written interpretation.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
