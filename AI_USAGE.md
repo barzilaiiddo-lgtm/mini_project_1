@@ -33,6 +33,12 @@
 - Claude changed each gap to 0.002 seconds plus an exponential wait averaging 0.098 seconds, then ran the notebook's code cells in order. Seed 42 produced 60 spikes, with a shortest gap of 4.1 ms.
 - Across 1,000 seeds, every spike train stayed ordered and inside the window, the shortest gap was 2.004 ms, and the average was 50.006 spikes per recording. A long simulation gave a mean gap of 0.0996 seconds (expected 0.10). Repeating a seed reproduced the timestamps, a zero-length recording returned no spikes, and invalid refractory values were rejected. The regular and bursting neurons have shortest gaps of 100 ms and 10 ms.
 
+## Q1B raster plot
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude wrote the raster plot code, saved the figure to `figures/q1_raster.png`, and drafted the observations under it.
+- Claude ran the notebook's code cells in order, confirmed that the plotted tick positions match all three spike-time arrays (50, 60 and 35 spikes), and inspected the saved image.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
