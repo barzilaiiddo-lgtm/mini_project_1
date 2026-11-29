@@ -59,7 +59,14 @@
 - Claude designed and wrote three checks: temporal behavior across 1,000 recordings, statistical properties from long simulations compared with values predicted from the parameters, and edge cases with reproducibility and invalid parameters.
 - Claude ran the notebook's code cells in order and all checks passed.
 - To confirm that the checks test the model and not only that the code runs, Claude ran them against seven deliberately broken versions of the models, run outside the notebook and then discarded. These versions ignored the refractory period, lengthened the mean interval, removed the minimum quiet gap, reversed the spike order, kept spikes after 5 s, ignored the seed, or used a 110 ms regular interval. Every broken version made a check fail.
-- At my request, Claude wrote the conclusion of the checks from my idea that they confirm my interpretations. Claude pointed out that the checks test each model on its own, not whether the differences between neurons hold across recordings, so that question moved to part D.
+
+
+## Q1D new realizations
+
+- Tool used: Claude Code (Claude Opus).
+- I asked whether my part B interpretations held across many recordings. Claude tested 1,000 recordings and found that some did not. My seed 42 results suggested the bursting neuron has a larger mean ISI and a lower firing rate than the irregular neuron, but across recordings this happened in only about 27% and 51% of cases. CV and the bursting median ISI were stable in every recording.
+- Claude wrote the code for example realizations, statistics across 1,000 new seeds, the rate versus CV plot and the comparison table, and drafted the interpretation and final conclusion. The figures are saved as `figures/q1_realizations_raster.png` and `figures/q1_rate_vs_cv.png`.
+- Claude ran all of the notebook's code cells in order, checked that every recording had enough spikes to calculate a CV, inspected both figures, and confirmed that the numbers in the text match the code output.
 
 ## Independent review
 
