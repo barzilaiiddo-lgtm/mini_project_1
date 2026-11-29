@@ -53,6 +53,14 @@
 - Claude ran the notebook's code cells in order and checked the table against a separate calculation from the spike times using Python's `statistics` module.
 - I drafted answers about firing rate, mean versus median ISI, and CV. Claude gave feedback. I pointed out that the contrast between the short within-burst gaps and the long between-burst gaps matters, not only the long gaps. At my request, Claude combined these into the written interpretation.
 
+## Q1C validation checks
+
+- Tool used: Claude Code (Claude Opus).
+- Claude designed and wrote three checks: temporal behavior across 1,000 recordings, statistical properties from long simulations compared with values predicted from the parameters, and edge cases with reproducibility and invalid parameters.
+- Claude ran the notebook's code cells in order and all checks passed.
+- To confirm that the checks test the model and not only that the code runs, Claude ran them against seven deliberately broken versions of the models, run outside the notebook and then discarded. These versions ignored the refractory period, lengthened the mean interval, removed the minimum quiet gap, reversed the spike order, kept spikes after 5 s, ignored the seed, or used a 110 ms regular interval. Every broken version made a check fail.
+- At my request, Claude wrote the conclusion of the checks from my idea that they confirm my interpretations. Claude pointed out that the checks test each model on its own, not whether the differences between neurons hold across recordings, so that question moved to part D.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
