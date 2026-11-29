@@ -68,6 +68,16 @@
 - Claude wrote the code for example realizations, statistics across 1,000 new seeds, the rate versus CV plot and the comparison table, and drafted the interpretation and final conclusion. The figures are saved as `figures/q1_realizations_raster.png` and `figures/q1_rate_vs_cv.png`.
 - Claude ran all of the notebook's code cells in order, checked that every recording had enough spikes to calculate a CV, inspected both figures, and confirmed that the numbers in the text match the code output.
 
+## Q2A step 1: data structure
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude proposed splitting the audit into four steps and asked me what a row represents, whether RAM is numerical or categorical, and what is limiting about `Memory` stored as text.
+- I answered that a row is a specific laptop configuration. Claude tested this and found 48 rows, in 24 pairs, that match in every column except price, so the notebook describes a row as a listing of a configuration and its price.
+- I argued that RAM is numerical rather than categorical or only ordinal, because each value is the actual amount of memory. Claude agreed.
+- I suggested turning `Memory` into a number and possibly ignoring SSD versus HDD, while noting that SSD is better. Claude disagreed with dropping the type, since part B requires a `Storage type` column.
+- Claude wrote the column summary table, the repeated-name and identical-specification checks, and the explanation under them.
+- Claude ran the notebook's code cells in order and checked the row, name, identical-specification and unique-value counts with Python's `csv` module. It also found that some product names differ only in capital letters (for example `Macbook Air` and `MacBook Air`). This is left for the data quality step.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
