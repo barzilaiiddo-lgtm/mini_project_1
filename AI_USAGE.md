@@ -78,6 +78,30 @@
 - Claude wrote the column summary table, the repeated-name and identical-specification checks, and the explanation under them.
 - Claude ran the notebook's code cells in order and checked the row, name, identical-specification and unique-value counts with Python's `csv` module. It also found that some product names differ only in capital letters (for example `Macbook Air` and `MacBook Air`). This is left for the data quality step.
 
+## Q2A step 2: missing values, duplicates and spellings
+
+- Tool used: Claude Code (Claude Sonnet).
+- I asked whether the differences in capital letters should be documented. Claude agreed, and suggested documenting them in part A and fixing them in part B.
+- Claude proposed the checks and suggested keeping rows that differ only in price, and I approved the plan.
+- Claude wrote the checks for empty values and text placeholders, the comparison that ignores capital letters and extra spaces, and the explanation under them.
+- Claude ran the notebook's code cells in order and checked the empty-value, unique-value and duplicate counts with Python's `csv` module.
+
+## Q2A step 3: units, ranges and prices
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude asked how I would treat a price of 0. I answered that it should count as missing, because a price of zero does not make sense.
+- Claude proposed the checks, judged the ranges realistic from general knowledge (not checked against a source), and suggested keeping every row. I approved the plan.
+- Claude wrote the code for the numerical ranges, the cheapest and most expensive laptops, and the contradictory `Full HD` labels, and wrote the conclusions.
+- Claude ran the notebook's code cells in order and checked the ranges, zero or negative counts, extreme prices and the 5 contradictory labels with Python's `csv` and `statistics` modules.
+
+## Q2A step 4: problems and decisions
+
+- Tool used: Claude Code (Claude Sonnet).
+- I asked why the problems are not fixed in part A. Claude explained that part A finds problems and decides which to address, and part B fixes and validates them.
+- Claude proposed the decision for each problem and pointed out that keeping the rows that differ only in price gives those configurations more weight. I approved the plan.
+- Claude wrote the decision table.
+- I had added a note to the step 1 explanation about separating the number in `Memory` from the type. At my request, Claude rewrote that sentence.
+
 ## Independent review
 
 As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
