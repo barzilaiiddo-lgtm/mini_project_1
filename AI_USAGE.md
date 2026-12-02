@@ -133,6 +133,7 @@
 - Claude suggested three questions (RAM and price, price by storage type, price distribution by laptop type). I chose not to look at them and wrote my own: which laptop is the best value for two kinds of user (students who want a light laptop, and users who game or run local models and need RAM and a good GPU), which component affects price the most, and how RAM affects price.
 - Claude challenged my questions. "Best value" needed a definition. The data has no battery life, benchmarks or graphics memory. "Affects" implies cause, and components tend to come together in the same laptops.
 - After Claude pointed out that the data has no graphics memory, which matters for local models, I dropped local models, so the second user group is gamers only.
+- I accepted rewording my other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
 - I set first definitions. Students: at most 1.5 kg, at least 8 GB RAM and at least 512 GB SSD, cheapest first, with no budget limit. Gamers: the GPU matters more than RAM.
 - I then asked whether "best value" could be a value equation instead of fixed limits. Claude proposed a weighted score from each laptop's rank: students ⅓ lightness, ⅓ storage and ⅓ low price, keeping at least 8 GB RAM and at most 1.5 kg; gamers ½ GPU, ¼ RAM and ¼ low price. I accepted the weights and the minimums.
 - I rejected two of Claude's suggestions. Storage counts hard drives as well as SSDs, not SSD space only. Gamers are not limited to Nvidia GTX 10-series cards. Claude objected that ranking all 106 graphics card names would mostly be guesswork, and I agreed to a middle option: all Nvidia GTX cards, grouped into approximate performance levels from Claude's general knowledge (not checked against a benchmark source). AMD and other cards are left out.
@@ -171,12 +172,19 @@
 - Claude proposed the IQR rule, applied to all laptops and within each RAM level (levels with at least 5 laptops), keeping flagged laptops and comparing results with and without them. I approved the plan.
 - Claude wrote the code, the comparison table and the figure `figures/q2_outliers.png`.
 - Claude ran the notebook's code cells in order. The rule flagged 28 laptops among all laptops (all expensive, mostly gaming and workstation) and 29 within their RAM level, 7 of them both. With the logarithm of the price, only 1 laptop was flagged, which shows that the prices are skewed to the right. Claude inspected the saved figure.
-- At my request, Claude drafted the interpretation. Claude checked the comparison prices for the suspicious 1,279 euro Asus against the other Asus G701 laptops in the data. Neither suspicious price could be checked against an outside source, so both laptops were kept. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
+- At my request, Claude drafted the interpretation. Claude checked the comparison prices for the suspicious 1,279 euro Asus against the other Asus G701 laptops in the data. Neither suspicious price could be checked against an outside source, so both laptops were kept.
 
 ## Q2E analytical report
 
 - Tool used: Claude Code (Claude Opus).
 - At my request, Claude drafted the whole report, including the advice for a buyer, from the results of parts A to D. Claude checked that the numbers in the report match the notebook output.
+
+## Final check before submission
+
+- Tool used: Claude Code (Claude Opus).
+- I asked Claude to check the whole project for anything that could lower the grade.
+- Claude created a new Python environment outside the project, installed only `requirements.txt`, and ran both notebooks from top to bottom. Both ran without errors or warnings, and every printed result matched the outputs saved in the notebooks. Claude repeated this with older versions of pandas (2.2), NumPy (2.2) and Matplotlib (3.8), with identical results, and set these as minimum versions in `requirements.txt`, because Q2 uses a pandas option that older versions lack.
+- Claude replaced leftover planning notes at the start of each part with short descriptions, updated the part A decision table to say that storage capacity is extracted in C3, and rewrote `README.md` to describe the contents and how to run the notebooks.
 
 ## Independent review
 
