@@ -163,7 +163,15 @@
 - Claude ran the notebook's code cells in order. Every one of the 237 GTX laptops received a level, and the SSD space never exceeded the total. Claude recalculated the student scores without pandas, and the top five matched.
 - Changing the weights left 3–4 of the student top five in place, but only 1 of the gamer top five when price counted double, so the gamer ranking depends strongly on the weights.
 - Claude offered to keep the gamer weights or change them, noting that a 5,499 euro laptop ranked as good value, and recommended keeping them. I chose to keep them. My reason, which is my own input: in the scientific method it is important not to change the analysis after seeing the results, because that skews the statistics. Claude supplied the term I could not remember, p-hacking (post hoc tuning).
-- At my request, Claude drafted the interpretation, including my reason. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
+- At my request, Claude drafted the interpretation, including my reason.
+
+## Q2D unusual observations
+
+- Tool used: Claude Code (Claude Opus).
+- Claude proposed the IQR rule, applied to all laptops and within each RAM level (levels with at least 5 laptops), keeping flagged laptops and comparing results with and without them. I approved the plan.
+- Claude wrote the code, the comparison table and the figure `figures/q2_outliers.png`.
+- Claude ran the notebook's code cells in order. The rule flagged 28 laptops among all laptops (all expensive, mostly gaming and workstation) and 29 within their RAM level, 7 of them both. With the logarithm of the price, only 1 laptop was flagged, which shows that the prices are skewed to the right. Claude inspected the saved figure.
+- At my request, Claude drafted the interpretation. Claude checked the comparison prices for the suspicious 1,279 euro Asus against the other Asus G701 laptops in the data. Neither suspicious price could be checked against an outside source, so both laptops were kept. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
 
 ## Independent review
 
