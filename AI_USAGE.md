@@ -173,6 +173,11 @@
 - Claude ran the notebook's code cells in order. The rule flagged 28 laptops among all laptops (all expensive, mostly gaming and workstation) and 29 within their RAM level, 7 of them both. With the logarithm of the price, only 1 laptop was flagged, which shows that the prices are skewed to the right. Claude inspected the saved figure.
 - At my request, Claude drafted the interpretation. Claude checked the comparison prices for the suspicious 1,279 euro Asus against the other Asus G701 laptops in the data. Neither suspicious price could be checked against an outside source, so both laptops were kept. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
 
+## Q2E analytical report
+
+- Tool used: Claude Code (Claude Opus).
+- At my request, Claude drafted the whole report, including the advice for a buyer, from the results of parts A to D. Claude checked that the numbers in the report match the notebook output.
+
 ## Independent review
 
 Examples of times I challenged, changed or added to the AI's work. The checks were run or explained by the AI at my prompting.
