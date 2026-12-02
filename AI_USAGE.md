@@ -127,6 +127,33 @@
 - Claude ran the notebook's code cells in order. All 1,483 listed drives contained exactly one type word, no row was left without a type, and the row count stayed 1,275.
 - Claude rebuilt the column separately with Python's `csv` and `re` modules. It matched the notebook for every row.
 
+## Q2C choosing the questions
+
+- Tools used: Claude Code (Claude Sonnet, then Claude Opus).
+- Claude suggested three questions (RAM and price, price by storage type, price distribution by laptop type). I chose not to look at them and wrote my own: which laptop is the best value for two kinds of user (students who want a light laptop, and users who game or run local models and need RAM and a good GPU), which component affects price the most, and how RAM affects price.
+- Claude challenged my questions. "Best value" needed a definition. The data has no battery life, benchmarks or graphics memory. "Affects" implies cause, and components tend to come together in the same laptops.
+- After Claude pointed out that the data has no graphics memory, which matters for local models, I dropped local models, so the second user group is gamers only.
+- I set first definitions. Students: at most 1.5 kg, at least 8 GB RAM and at least 512 GB SSD, cheapest first, with no budget limit. Gamers: the GPU matters more than RAM.
+- I then asked whether "best value" could be a value equation instead of fixed limits. Claude proposed a weighted score from each laptop's rank: students ⅓ lightness, ⅓ storage and ⅓ low price, keeping at least 8 GB RAM and at most 1.5 kg; gamers ½ GPU, ¼ RAM and ¼ low price. I accepted the weights and the minimums.
+- I rejected two of Claude's suggestions. Storage counts hard drives as well as SSDs, not SSD space only. Gamers are not limited to Nvidia GTX 10-series cards. Claude objected that ranking all 106 graphics card names would mostly be guesswork, and I agreed to a middle option: all Nvidia GTX cards, grouped into approximate performance levels from Claude's general knowledge (not checked against a benchmark source). AMD and other cards are left out.
+
+## Q2C question 1: RAM and price
+
+- Tool used: Claude Code (Claude Opus).
+- Claude proposed the method (median price per RAM level, Spearman correlation overall and within each laptop type, and a two-panel figure). I approved it.
+- SciPy is not installed, so Claude calculated Spearman as the Pearson correlation of the ranks, without adding a package.
+- Claude wrote the code and the method explanation, and saved `figures/q2_ram_price.png`.
+- Claude ran the notebook's code cells in order, recalculated every Spearman value with a separate pure-Python ranking (all matched: 0.76 overall, 0.48 to 0.85 by type), and inspected the saved figure.
+- Interpretation: I pointed out that laptops with more RAM also have better components, so RAM may not be the main reason for the price, and asked Claude to check this with question 2. I suggested that gaming laptops are more expensive. Claude checked: gaming laptops cost more than notebooks and 2-in-1s, but about the same as ultrabooks and less than workstations. Claude drafted the interpretation, including my two points and an explanation of the dip at 12 GB, which I had not understood.
+
+## Q2C question 2: characteristics related to price
+
+- Tool used: Claude Code (Claude Opus).
+- Claude chose the method (share of price differences explained by each characteristic's group averages) and grouped processor names into families, so that groups with many names do not look unfairly strong.
+- Claude wrote the code and saved `figures/q2_price_factors.png`. As a check, it recalculated the score with randomly shuffled prices (all below 1.5%) and recalculated four scores separately with Python's `csv` module (all matched).
+- Following my point about components going together, Claude added the RAM and price correlation within each processor family. It is weaker than overall (0.10 to 0.66, against 0.76).
+- At my request, Claude drafted the interpretation. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
+
 ## Independent review
 
 Examples of times I challenged, changed or added to the AI's work. The checks were run or explained by the AI at my prompting.
@@ -138,4 +165,5 @@ Examples of times I challenged, changed or added to the AI's work. The checks we
 5. **CV as evidence of bursting (Q1D).** I questioned the claim that a high CV alone does not prove bursting, since the bursting CV is usually higher. Claude explained that bursting giving a high CV does not mean a high CV implies bursting, using a made-up neuron that fires fast and then slowly (CV about 2.1, without repeated bursts). The claim stayed.
 6. **RAM as a variable (Q2A).** I argued that RAM is numerical, not categorical or only ordinal, because each value is an actual amount of memory. The notebook treats it as numerical for that reason.
 7. **Completeness of the audit (Q2A).** I asked whether capital-letter differences should be documented and whether every part A question had been answered. Result: the capital-letter problem was documented, and a checklist showed that missing values and duplicates, plausibility, and the decision list were still not in the notebook. They were then added.
-8. **Closing the notebook before edits (workflow).** I challenged Claude's repeated instruction to close the notebook tab, since edits had worked with it open. Claude agreed that closing is not required, and that the real risk is unsaved changes in the open tab.
+8. **Choosing my own part C questions (Q2C).** Instead of using Claude's three suggested questions, I wrote my own, then set the definitions of "best value" and the priority of GPU over RAM. See the Q2C section above.
+9. **Closing the notebook before edits (workflow).** I challenged Claude's repeated instruction to close the notebook tab, since edits had worked with it open. Claude agreed that closing is not required, and that the real risk is unsaved changes in the open tab.
