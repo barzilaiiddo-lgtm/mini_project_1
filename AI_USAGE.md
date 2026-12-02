@@ -2,7 +2,7 @@
 
 ## Setup
 
-- Tool used: OpenAI Codex.
+- Tools used: OpenAI Codex (initial setup and early Q1) and Claude Code (later work, noted in each section).
 - Delegated tasks: Reviewed the assignment, proposed a work plan, and created the starter notebooks and project documentation.
 - Example: Codex wrote the Q2 loading cell using a relative path and the supplied CSV's exact filename.
 - Verification: Codex executed the loading cell from the project folder and compared the resulting dimensions with a separate read of the CSV.
@@ -102,6 +102,40 @@
 - Claude wrote the decision table.
 - I had added a note to the step 1 explanation about separating the number in `Memory` from the type. At my request, Claude rewrote that sentence.
 
+## Q2B step 1: capital letters
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude proposed using the most common spelling, with the first one in the file for ties, instead of lowercasing everything. I approved the plan.
+- Claude wrote the cleaning code, which changes a copy of the data, the checks and the explanation.
+- Claude ran the notebook's code cells in order. `Product` went from 618 to 576 values (77 rows changed) and `CPU_Type` from 93 to 91 (3 rows changed). Only capital letters changed, and the row count stayed 1,275.
+- Claude rebuilt the spelling choice separately with Python's `csv` module. It matched the notebook for every row, and the other columns were unchanged.
+
+## Q2B step 2: operating-system names
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude proposed merging only `Mac OS X` and `macOS`, and keeping the three Windows entries separate. It pointed out that this could look inconsistent, since `Mac OS X` also covers older versions. I agreed to keep Windows separate.
+- The explanation that Apple renamed Mac OS X to macOS comes from Claude's general knowledge and has not been checked against a source.
+- Claude wrote the mapping, the checks and the explanation.
+- Claude ran the notebook's code cells in order. The categories went from 9 to 8, 8 rows changed, `macOS` had 21 rows (all Apple), no value was empty and the row count stayed 1,275.
+- Claude rebuilt the mapping separately with Python's `csv` module. It matched the notebook for every row.
+
+## Q2B step 3: storage type
+
+- Tool used: Claude Code (Claude Sonnet).
+- Claude proposed writing two drives of the same type once, and keeping `Flash Storage` separate from `SSD`, with the trade-offs of each. I accepted both suggestions.
+- Claude wrote the function that creates `Storage type`, the checks and the explanation, and updated the part A note about `1TB` and `1.0TB`.
+- Claude ran the notebook's code cells in order. All 1,483 listed drives contained exactly one type word, no row was left without a type, and the row count stayed 1,275.
+- Claude rebuilt the column separately with Python's `csv` and `re` modules. It matched the notebook for every row.
+
 ## Independent review
 
-As the analysis develops, document at least one specific AI-generated assumption, suggestion, or mistake that you challenged, modified, or independently verified. Include the check you performed and its result.
+Examples of times I challenged, changed or added to the AI's work. The checks were run or explained by the AI at my prompting.
+
+1. **Refractory period (Q1A).** I suggested adding one to the AI-built irregular model, which allowed arbitrarily short gaps, and asked whether 2 ms was scientifically accurate. Check: about 2% of the old model's gaps were under 2 ms, and about 60% of 5-second recordings had at least one. Result: the model was changed, and across 1,000 seeds the shortest gap was 2.004 ms. The 2 ms value has not been checked against a source.
+2. **Longer simulation (Q1B).** Claude had suggested adding one. I asked whether the instructions required it. Claude confirmed they did not, and I kept only the five-second recordings.
+3. **What explains the bursting statistics (Q1B).** I pointed out that the contrast between short within-burst gaps and long between-burst gaps matters, not only the long gaps. Claude agreed, and the interpretation was rewritten to say so.
+4. **Whether my interpretations held in general (Q1D).** I asked whether conclusions drawn from seed 42 held across many recordings. Check: 1,000 recordings. Result: some did not. The bursting neuron had a larger mean ISI than the irregular neuron in only about 27% of cases, while its higher CV held in all of them.
+5. **CV as evidence of bursting (Q1D).** I questioned the claim that a high CV alone does not prove bursting, since the bursting CV is usually higher. Claude explained that bursting giving a high CV does not mean a high CV implies bursting, using a made-up neuron that fires fast and then slowly (CV about 2.1, without repeated bursts). The claim stayed.
+6. **RAM as a variable (Q2A).** I argued that RAM is numerical, not categorical or only ordinal, because each value is an actual amount of memory. The notebook treats it as numerical for that reason.
+7. **Completeness of the audit (Q2A).** I asked whether capital-letter differences should be documented and whether every part A question had been answered. Result: the capital-letter problem was documented, and a checklist showed that missing values and duplicates, plausibility, and the decision list were still not in the notebook. They were then added.
+8. **Closing the notebook before edits (workflow).** I challenged Claude's repeated instruction to close the notebook tab, since edits had worked with it open. Claude agreed that closing is not required, and that the real risk is unsaved changes in the open tab.
