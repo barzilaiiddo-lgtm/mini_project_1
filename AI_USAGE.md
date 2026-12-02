@@ -152,7 +152,18 @@
 - Claude chose the method (share of price differences explained by each characteristic's group averages) and grouped processor names into families, so that groups with many names do not look unfairly strong.
 - Claude wrote the code and saved `figures/q2_price_factors.png`. As a check, it recalculated the score with randomly shuffled prices (all below 1.5%) and recalculated four scores separately with Python's `csv` module (all matched).
 - Following my point about components going together, Claude added the RAM and price correlation within each processor family. It is weaker than overall (0.10 to 0.66, against 0.76).
-- At my request, Claude drafted the interpretation. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
+- At my request, Claude drafted the interpretation.
+
+## Q2C question 3: best-value laptops
+
+- Tool used: Claude Code (Claude Opus).
+- The users, weights and minimums are the ones I chose (see "Q2C choosing the questions"). Claude proposed scoring each feature by its rank within the user's group and the six graphics card levels. The levels come from Claude's general knowledge of Nvidia model numbers and have not been checked against benchmarks.
+- Claude wrote the code for total and SSD storage, graphics card levels, value scores, the weight checks and the figure `figures/q2_value_scores.png`.
+- Data problems Claude found and handled: one card name stores the letter M as the text `<U+039C>`, and one `GeForce 960M` lacks "GTX" in its name, so it is left out.
+- Claude ran the notebook's code cells in order. Every one of the 237 GTX laptops received a level, and the SSD space never exceeded the total. Claude recalculated the student scores without pandas, and the top five matched.
+- Changing the weights left 3–4 of the student top five in place, but only 1 of the gamer top five when price counted double, so the gamer ranking depends strongly on the weights.
+- Claude offered to keep the gamer weights or change them, noting that a 5,499 euro laptop ranked as good value, and recommended keeping them. I chose to keep them. My reason, which is my own input: in the scientific method it is important not to change the analysis after seeing the results, because that skews the statistics. Claude supplied the term I could not remember, p-hacking (post hoc tuning).
+- At my request, Claude drafted the interpretation, including my reason. I accepted rewording the other two questions as "which characteristics are most strongly related to price?" and "how is RAM related to price, and does that hold within the same laptop type?"
 
 ## Independent review
 
